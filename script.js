@@ -39,3 +39,47 @@ document.addEventListener("DOMContentLoaded", function () {
     if (e.key === "Escape") set(false);
   });
 });
+
+// Book a call button
+document.addEventListener("DOMContentLoaded", function () {
+  function btn() {
+    var a = document.createElement("a");
+    a.className = "btn";
+    a.href = "https://cal.com/cornerstone-webops/30min";
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.textContent = "Book a call";
+    return a;
+  }
+  var h = document.querySelector(".hero .btn");
+  if (h) h.before(btn(), " ");
+});
+
+// Embedded booking calendar (Contact page)
+document.addEventListener("DOMContentLoaded", function () {
+  var c = document.querySelector(".pg-contact");
+  if (!c || document.getElementById("booking")) return;
+  var f = document.createElement("iframe"),
+    r = document.documentElement;
+  function dark() {
+    return r.dataset.theme
+      ? r.dataset.theme === "dark"
+      : matchMedia("(prefers-color-scheme: dark)").matches;
+  }
+  function load() {
+    f.src =
+      "https://cal.com/cornerstone-webops/30min?embed=true&theme=" +
+      (dark() ? "dark" : "light");
+  }
+  f.id = "booking";
+  f.title = "Book a 30 minute call";
+  f.loading = "lazy";
+  f.style.cssText =
+    "display:block;width:100%;height:720px;border:0;margin-top:32px";
+  load();
+  c.after(f);
+  new MutationObserver(load).observe(r, {
+    attributes: true,
+    attributeFilter: ["data-theme"],
+  });
+});
