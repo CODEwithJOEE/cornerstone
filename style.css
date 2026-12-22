@@ -266,3 +266,169 @@ dialog {
 dialog::backdrop {
   background: #0008;
 }
+
+.pop-photo {
+  display: block;
+  width: 150px;
+  height: 150px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+dialog {
+  text-align: center;
+}
+.about-h {
+  margin-top: 56px;
+}
+
+/* Smoothness */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  main {
+    animation: rise 0.5s ease both;
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
+  body,
+  a,
+  .btn,
+  button,
+  .g > div,
+  .face,
+  .face img,
+  dialog,
+  .offer {
+    transition:
+      background-color 0.3s,
+      color 0.3s,
+      border-color 0.3s,
+      box-shadow 0.3s,
+      transform 0.25s,
+      opacity 0.25s;
+  }
+  .btn:hover,
+  button:hover {
+    transform: translateY(-2px);
+  }
+  .btn:active,
+  button:active {
+    transform: scale(0.97);
+  }
+  .pg-services .g > div:hover,
+  .pg-pricing .g > div:hover,
+  .pg-work .g > div:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px #0002;
+  }
+  .face:hover {
+    transform: scale(1.04);
+  }
+  dialog[open] {
+    animation: pop 0.25s ease both;
+  }
+  dialog[open]::backdrop {
+    animation: fade 0.25s ease both;
+  }
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: scale(0.94);
+    }
+  }
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  nav {
+    gap: 8px 16px;
+    padding: 16px 0;
+  }
+  nav::after {
+    content: "";
+    order: 1;
+    width: 100%;
+  }
+  nav > a {
+    order: 2;
+    font-size: 0.95rem;
+    padding: 6px 0;
+  }
+  #theme {
+    padding: 6px 14px;
+  }
+  main {
+    padding: 20px 0;
+    min-height: 0;
+  }
+  .people {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    justify-items: center;
+  }
+  .people .person {
+    width: 100%;
+  }
+  .face {
+    width: 100%;
+    max-width: 170px;
+    height: auto;
+    aspect-ratio: 1;
+  }
+  .about-h {
+    margin-top: 40px;
+  }
+  .g {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .offer {
+    padding: 20px;
+  }
+}
+
+/* Hamburger */
+#menu {
+  display: none;
+}
+@media (max-width: 600px) {
+  #menu {
+    display: inline-block;
+    background: none;
+    color: var(--ink);
+    border-color: var(--line);
+    padding: 6px 14px;
+  }
+  nav.has-menu {
+    gap: 0 10px;
+  }
+  nav.has-menu::after {
+    order: 2;
+  }
+  nav.has-menu > a {
+    display: none;
+    order: 3;
+  }
+  nav.has-menu.open > a {
+    display: block;
+    width: 100%;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 1rem;
+  }
+}

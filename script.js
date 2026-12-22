@@ -12,3 +12,30 @@ function toggle() {
     localStorage.setItem("theme", r.dataset.theme);
   } catch (e) {}
 }
+
+// Hamburger menu
+document.addEventListener("DOMContentLoaded", function () {
+  var nav = document.querySelector("nav"),
+    b = document.createElement("button");
+  b.id = "menu";
+  b.type = "button";
+  b.textContent = "☰";
+  b.setAttribute("aria-label", "Menu");
+  b.setAttribute("aria-expanded", "false");
+  function set(open) {
+    nav.classList.toggle("open", open);
+    b.textContent = open ? "✕" : "☰";
+    b.setAttribute("aria-expanded", open);
+  }
+  b.onclick = function () {
+    set(!nav.classList.contains("open"));
+  };
+  nav.appendChild(b);
+  nav.classList.add("has-menu");
+  nav.addEventListener("click", function (e) {
+    if (e.target.closest("a")) set(false);
+  });
+  addEventListener("keydown", function (e) {
+    if (e.key === "Escape") set(false);
+  });
+});
