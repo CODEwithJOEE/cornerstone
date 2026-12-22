@@ -314,3 +314,6 @@ button#theme::after{content:var(--ic);position:absolute;top:0;left:var(--ix);fon
 .cform{display:grid;gap:14px;text-align:left;margin-top:24px}.cform label{display:grid;gap:4px}
 .cform input,.cform textarea{font:inherit;width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
 .cform textarea{resize:vertical}
+
+/* Center a lone last team member on mobile */
+@media (max-width:600px){.people .person:last-child:nth-child(odd){grid-column:1/-1;width:calc(50% - 8px)}}
