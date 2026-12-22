@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>About | Cornerstone</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js"></script>
+  </head>
+  <body>
+    <div class="w">
+      <nav>
+        <b><a href="index.html">Cornerstone</a></b
+        ><a href="about.html" aria-current="page">About</a
+        ><a href="services.html">Services</a><a href="pricing.html">Pricing</a
+        ><a href="work.html">Work</a><a href="contact.html">Contact</a
+        ><button id="theme" onclick="toggle()">Light / Dark</button>
+      </nav>
+      <main>
+        <div class="pg-about">
+          <h1>About us</h1>
+          <p>
+            Cornerstone is a two-person team from the Philippines. You talk
+            directly to the people doing the work. Tap a photo to learn more.
+          </p>
+          <div class="people">
+            <div class="person">
+              <button
+                class="face"
+                onclick="document.getElementById('joemarie').showModal()"
+                aria-label="About Joemarie R."
+              >
+                <span>JR</span
+                ><img
+                  src="img/Joemarie.webp"
+                  alt="Joemarie R."
+                  onerror="this.remove()"
+                />
+              </button>
+              <h3>Joemarie R.</h3>
+              <p>Web developer</p>
+              <dialog
+                id="joemarie"
+                onclick="if (event.target === this) this.close();"
+              >
+                <h3>Joemarie R.</h3>
+                <p>
+                  I build and maintain websites with WordPress, HTML, CSS,
+                  JavaScript, PHP and React JS.
+                </p>
+                <p>
+                  <a
+                    class="btn"
+                    href="https://www.facebook.com/joemarie.amante.ronday"
+                    target="_blank"
+                    rel="noopener"
+                    >Facebook</a
+                  >
+                  <a
+                    class="btn"
+                    href="https://github.com/CODEwithJOEE"
+                    target="_blank"
+                    rel="noopener"
+                    >GitHub</a
+                  >
+                </p>
+                <form method="dialog">
+                  <button class="plain">Close</button>
+                </form>
+              </dialog>
+            </div>
+            <div class="person">
+              <button
+                class="face"
+                onclick="document.getElementById('angelo').showModal()"
+                aria-label="About Angelo V."
+              >
+                <span>AV</span
+                ><img
+                  src="img/Angelo.webp"
+                  alt="Angelo V."
+                  onerror="this.remove()"
+                />
+              </button>
+              <h3>Angelo V.</h3>
+              <p>SEO content writer</p>
+              <dialog
+                id="angelo"
+                onclick="if (event.target === this) this.close();"
+              >
+                <h3>Angelo V.</h3>
+                <p>
+                  I write content focused on website ranking and handle article
+                  posting for client sites.
+                </p>
+                <p>
+                  <a
+                    class="btn"
+                    href="https://www.facebook.com/veluz.angelo.7"
+                    target="_blank"
+                    rel="noopener"
+                    >Facebook</a
+                  >
+                </p>
+                <form method="dialog">
+                  <button class="plain">Close</button>
+                </form>
+              </dialog>
+            </div>
+          </div>
+        </div>
+      </main>
+      <footer>
+        <span>© 2026 Cornerstone</span><a href="terms.html">Terms of Service</a
+        ><a href="privacy.html">Privacy Policy</a>
+      </footer>
+    </div>
+  </body>
+</html>
