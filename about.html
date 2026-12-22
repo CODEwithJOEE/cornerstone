@@ -42,10 +42,49 @@
         <div class="pg-about">
           <h1>About us</h1>
           <p>
-            Cornerstone is a two-person team from the Philippines. You talk
+            Cornerstone is a three-person team from the Philippines. You talk
             directly to the people doing the work. Tap a photo to learn more.
           </p>
           <div class="people">
+            <div class="person">
+              <button
+                class="face"
+                onclick="document.getElementById('angelo').showModal()"
+                aria-label="About Angelo V."
+              >
+                <span>AV</span
+                ><img
+                  src="img/angelo-v.webp"
+                  alt="Angelo V."
+                  onerror="this.remove()"
+                />
+              </button>
+              <h3>Angelo V.</h3>
+              <p>Co-Founder & SEO Content Writer</p>
+              <dialog
+                id="angelo"
+                onclick="if (event.target === this) this.close();"
+              >
+                <img
+                  class="pop-photo"
+                  src="img/angelo-v.webp"
+                  alt="Angelo V."
+                />
+                <h3>Angelo V.</h3>
+                <p>
+                  I write content focused on website ranking and handle article
+                  posting for client sites.
+                </p>
+                <p>
+                  <a class="btn" href="mailto:cornerstonewebops@gmail.com"
+                    >Email us</a
+                  >
+                </p>
+                <form method="dialog">
+                  <button class="plain">Close</button>
+                </form>
+              </dialog>
+            </div>
             <div class="person">
               <button
                 class="face"
@@ -60,7 +99,7 @@
                 />
               </button>
               <h3>Joemarie R.</h3>
-              <p>Web developer</p>
+              <p>Founder & Lead Web Developer</p>
               <dialog
                 id="joemarie"
                 onclick="if (event.target === this) this.close();"
@@ -89,39 +128,31 @@
                 </form>
               </dialog>
             </div>
+
             <div class="person">
               <button
                 class="face"
-                onclick="document.getElementById('angelo').showModal()"
-                aria-label="About Angelo V."
+                onclick="document.getElementById('jason').showModal()"
+                aria-label="About Jason B."
               >
-                <span>AV</span
+                <span>JB</span
                 ><img
-                  src="img/angelo-v.webp"
-                  alt="Angelo V."
+                  src="img/jason-b.webp"
+                  alt="Jason B."
                   onerror="this.remove()"
                 />
               </button>
-              <h3>Angelo V.</h3>
-              <p>SEO content writer</p>
+              <h3>Jason B.</h3>
+              <p>Web developer</p>
               <dialog
-                id="angelo"
+                id="jason"
                 onclick="if (event.target === this) this.close();"
               >
-                <img
-                  class="pop-photo"
-                  src="img/angelo-v.webp"
-                  alt="Angelo V."
-                />
-                <h3>Angelo V.</h3>
+                <img class="pop-photo" src="img/jason-b.webp" alt="Jason B." />
+                <h3>Jason B.</h3>
                 <p>
-                  I write content focused on website ranking and handle article
-                  posting for client sites.
-                </p>
-                <p>
-                  <a class="btn" href="mailto:cornerstonewebops@gmail.com"
-                    >Email us</a
-                  >
+                  I build and maintain websites with WordPress, HTML, CSS,
+                  JavaScript, PHP and React JS.
                 </p>
                 <form method="dialog">
                   <button class="plain">Close</button>
