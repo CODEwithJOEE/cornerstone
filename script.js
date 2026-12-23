@@ -109,6 +109,7 @@ document.addEventListener("DOMContentLoaded", function () {
   Cal.ns["booking1"]("on",{action:"linkReady",callback:ready});
   Cal.ns["booking1"]("on",{action:"linkFailed",callback:failed});
   timer=setTimeout(failed,12000);
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change",function(){if(!r.dataset.theme)applyTheme()});
   new MutationObserver(applyTheme).observe(r, {
     attributes: true,
     attributeFilter: ["data-theme"],
