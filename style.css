@@ -223,7 +223,7 @@ a.plain {
   color: var(--ink);
   font-weight: 700;
 }
-.pg-services h2 ~ h2 {
+.pg-services h1 ~ h2 {
   margin-top: 24px;
 }
 .pg-contact {
@@ -576,7 +576,7 @@ button#theme::after {
   column-gap: 48px;
   align-items: end;
 }
-.pg-contact h2 {
+.pg-contact h1 {
   grid-column: 1;
   font-size: clamp(2.2rem, 5vw, 3.4rem);
   line-height: 1.08;
