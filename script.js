@@ -87,35 +87,15 @@ document.addEventListener("DOMContentLoaded", function () {
       (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
     );
   }
-  var n = 0,
-    last;
-  function render() {
-    var t = theme();
-    if (t === last) return;
-    last = t;
-    var ns = "booking" + ++n,
-      el = document.createElement("div");
-    el.id = ns;
-    box.style.minHeight = box.offsetHeight + "px";
-    box.replaceChildren(el);
-    Cal("init", ns, { origin: "https://app.cal.com" });
-    Cal.ns[ns]("inline", {
-      elementOrSelector: el,
-      calLink: "cornerstone-webops/30min",
-      config: {
-        layout: "month_view",
-        useSlotsViewOnSmallScreen: "true",
-        theme: t,
-      },
-    });
-    Cal.ns[ns]("ui", {
-      theme: t,
-      layout: "month_view",
-      cssVarsPerTheme: {
-        light: { "cal-brand": "#1a2b3c" },
-        dark: { "cal-brand": "#4fbdba" },
-      },
-    });
+  var ns="booking1";
+  function applyTheme(){
+    Cal.ns[ns]("ui",{theme:theme(),layout:"month_view",cssVarsPerTheme:{light:{"cal-brand":"#1a2b3c"},dark:{"cal-brand":"#4fbdba"}}});
+  }
+  function render(){
+    var el=document.createElement("div");el.id=ns;box.appendChild(el);
+    Cal("init",ns,{origin:"https://app.cal.com"});
+    Cal.ns[ns]("inline",{elementOrSelector:el,calLink:"cornerstone-webops/30min",config:{layout:"month_view",useSlotsViewOnSmallScreen:"true",theme:theme()}});
+    applyTheme();
   }
   var fb=document.createElement("p"),timer;
   fb.className="cal-fallback";fb.hidden=true;fb.setAttribute("role","status");
@@ -129,7 +109,7 @@ document.addEventListener("DOMContentLoaded", function () {
   Cal.ns["booking1"]("on",{action:"linkReady",callback:ready});
   Cal.ns["booking1"]("on",{action:"linkFailed",callback:failed});
   timer=setTimeout(failed,12000);
-  new MutationObserver(render).observe(r, {
+  new MutationObserver(applyTheme).observe(r, {
     attributes: true,
     attributeFilter: ["data-theme"],
   });
