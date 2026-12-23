@@ -40,21 +40,6 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 });
 
-// Book a call button
-document.addEventListener("DOMContentLoaded", function () {
-  function btn() {
-    var a = document.createElement("a");
-    a.className = "btn";
-    a.href = "https://cal.com/cornerstone-webops/30min";
-    a.target = "_blank";
-    a.rel = "noopener";
-    a.textContent = "Book a call";
-    return a;
-  }
-  var h = document.querySelector(".hero .btn");
-  if (h) h.before(btn(), " ");
-});
-
 // Embedded booking calendar (Contact page)
 document.addEventListener("DOMContentLoaded", function () {
   var c = document.querySelector(".pg-contact");
