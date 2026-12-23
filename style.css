@@ -602,8 +602,8 @@ button#theme::after {
   font-weight: 700;
   overflow-wrap: anywhere;
 }
-.pg-contact::after {
-  content: "30-minute call  \00B7  Google Meet  \00B7  No long-term contracts";
+.pg-contact .facts {
+  max-width: none;
   white-space: pre-wrap;
   grid-column: 1/-1;
   margin-top: 28px;
