@@ -36,7 +36,10 @@ document.addEventListener("DOMContentLoaded", function () {
     if (e.target.closest("a")) set(false);
   });
   addEventListener("keydown", function (e) {
-    if (e.key === "Escape") set(false);
+    if (e.key === "Escape" && nav.classList.contains("open")) { set(false); b.focus(); }
+  });
+  document.addEventListener("click", function (e) {
+    if (!nav.contains(e.target)) set(false);
   });
 });
 
