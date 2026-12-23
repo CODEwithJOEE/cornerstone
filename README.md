@@ -12,4 +12,4 @@ Then open http://localhost:5500.
 
 - The booking calendar is in `script.js` (Cal.com event `cornerstone-webops/30min`).
 - `404.html` uses root paths, so host the site at a domain root.
-- To do once the production URL is known: `og:image`, `og:url`, canonical links, `sitemap.xml`.
+- Production URL: https://cornerstone-web-ops.vercel.app/. If it changes, update the canonical, `og:url` and `og:image` tags, `sitemap.xml` and `robots.txt`.
