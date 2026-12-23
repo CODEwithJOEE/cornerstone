@@ -1,30 +1,44 @@
 :root {
   color-scheme: light;
-  --bg: #fff;
-  --ink: #17181c;
-  --soft: #5c606b;
-  --line: #e6e7eb;
-  --on: #fff;
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --ink: #1a2b3c;
+  --soft: #45556c;
+  --line: #e2e8f0;
+  --on: #ffffff;
+  --accent: #1a2b3c;
+  --hover: #2c4560;
+  --link: #23716f;
+  --badge: #d4af37;
+  --teal: #4fbdba;
   box-sizing: border-box;
   padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --bg: #121316;
-    --ink: #f1f2f4;
-    --soft: #a6aab5;
-    --line: #2b2d33;
-    --on: #121316;
+  --bg: #1a2b3c;
+  --card: #243649;
+  --ink: #f8fafc;
+  --soft: #b6c2cf;
+  --line: #38506a;
+  --accent: #4fbdba;
+  --on: #1a2b3c;
+  --hover: #6fd0cd;
+  --link: #4fbdba;
   }
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #121316;
-  --ink: #f1f2f4;
-  --soft: #a6aab5;
-  --line: #2b2d33;
-  --on: #121316;
+  --bg: #1a2b3c;
+  --card: #243649;
+  --ink: #f8fafc;
+  --soft: #b6c2cf;
+  --line: #38506a;
+  --accent: #4fbdba;
+  --on: #1a2b3c;
+  --hover: #6fd0cd;
+  --link: #4fbdba;
 }
 * {
   box-sizing: border-box;
@@ -262,6 +276,7 @@ dialog {
   border: 1px solid var(--line);
   border-radius: 16px;
   padding: 26px;
+  text-align: center;
 }
 dialog::backdrop {
   background: #0008;
@@ -274,9 +289,6 @@ dialog::backdrop {
   margin: 0 auto 14px;
   border-radius: 50%;
   object-fit: cover;
-}
-dialog {
-  text-align: center;
 }
 .about-h {
   margin-top: 56px;
@@ -487,31 +499,6 @@ button#theme::after {
   color: #f5b82e;
 }
 
-/* Contact form */
-.cform {
-  display: grid;
-  gap: 14px;
-  text-align: left;
-  margin-top: 24px;
-}
-.cform label {
-  display: grid;
-  gap: 4px;
-}
-.cform input,
-.cform textarea {
-  font: inherit;
-  width: 100%;
-  padding: 11px 14px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: var(--bg);
-  color: var(--ink);
-}
-.cform textarea {
-  resize: vertical;
-}
-
 /* Center a lone last team member on mobile */
 @media (max-width: 600px) {
   .people .person:last-child:nth-child(odd) {
@@ -626,46 +613,7 @@ button#theme::after {
   }
 }
 
-/* Palette: Stream navy, teal and gold */
-:root {
-  --bg: #f8fafc;
-  --card: #ffffff;
-  --ink: #1a2b3c;
-  --soft: #45556c;
-  --line: #e2e8f0;
-  --on: #ffffff;
-  --accent: #1a2b3c;
-  --hover: #2c4560;
-  --link: #23716f;
-  --badge: #d4af37;
-  --teal: #4fbdba;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-    --bg: #1a2b3c;
-    --card: #243649;
-    --ink: #f8fafc;
-    --soft: #b6c2cf;
-    --line: #38506a;
-    --accent: #4fbdba;
-    --on: #1a2b3c;
-    --hover: #6fd0cd;
-    --link: #4fbdba;
-  }
-}
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --bg: #1a2b3c;
-  --card: #243649;
-  --ink: #f8fafc;
-  --soft: #b6c2cf;
-  --line: #38506a;
-  --accent: #4fbdba;
-  --on: #1a2b3c;
-  --hover: #6fd0cd;
-  --link: #4fbdba;
-}
+/* Buttons, links and cards */
 .btn,
 button {
   background: var(--accent);
