@@ -749,3 +749,15 @@ dialog,
 .cal-fallback {
   margin-top: 24px;
 }
+
+@media (min-width: 900px) {
+  .help {
+    grid-template-columns: repeat(6, 1fr);
+  }
+  .help > div {
+    grid-column: span 2;
+  }
+  .help > div:nth-child(n + 4) {
+    grid-column: span 3;
+  }
+}
