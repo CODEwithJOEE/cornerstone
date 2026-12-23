@@ -17,15 +17,15 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-  --bg: #1a2b3c;
-  --card: #243649;
-  --ink: #f8fafc;
-  --soft: #b6c2cf;
-  --line: #38506a;
-  --accent: #4fbdba;
-  --on: #1a2b3c;
-  --hover: #6fd0cd;
-  --link: #4fbdba;
+    --bg: #1a2b3c;
+    --card: #243649;
+    --ink: #f8fafc;
+    --soft: #b6c2cf;
+    --line: #38506a;
+    --accent: #4fbdba;
+    --on: #1a2b3c;
+    --hover: #6fd0cd;
+    --link: #4fbdba;
   }
 }
 :root[data-theme="dark"] {
@@ -56,6 +56,14 @@ body {
   max-width: 960px;
   margin: auto;
   padding: 0 22px;
+}
+/* Sticky header */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
 }
 nav,
 footer {
@@ -708,4 +716,23 @@ dialog,
   .help > div:nth-child(n + 4) {
     grid-column: span 3;
   }
+}
+/* Back to top button */
+#totop {
+  position: fixed;
+  right: 20px;
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border-radius: 50%;
+  font-size: 1.3rem;
+  z-index: 30;
+}
+#totop[hidden] {
+  display: none;
+}
+#totop:not([hidden]) {
+  display: grid;
+  place-items: center;
 }
