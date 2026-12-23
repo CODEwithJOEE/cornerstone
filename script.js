@@ -115,3 +115,10 @@ document.addEventListener("DOMContentLoaded", function () {
     attributeFilter: ["data-theme"],
   });
 });
+
+// Close a dialog only on a real backdrop click
+document.addEventListener("click",function(e){
+  var d=e.target;if(d.tagName!=="DIALOG"||!d.open)return;
+  var b=d.getBoundingClientRect();
+  if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)d.close();
+});
