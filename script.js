@@ -117,7 +117,18 @@ document.addEventListener("DOMContentLoaded", function () {
       },
     });
   }
+  var fb=document.createElement("p"),timer;
+  fb.className="cal-fallback";fb.hidden=true;fb.setAttribute("role","status");
+  fb.innerHTML='The booking calendar did not load. <a href="https://cal.com/cornerstone-webops/30min" target="_blank" rel="noopener">Book on Cal.com</a> or email <a href="mailto:cornerstonewebops@gmail.com">cornerstonewebops@gmail.com</a>.';
+  c.after(fb);
+  function failed(){clearTimeout(timer);fb.hidden=false;box.hidden=true}
+  function ready(){clearTimeout(timer);fb.hidden=true;box.hidden=false}
   render();
+  var sc=document.querySelector('script[src="https://app.cal.com/embed/embed.js"]');
+  if(sc)sc.addEventListener("error",failed);
+  Cal.ns["booking1"]("on",{action:"linkReady",callback:ready});
+  Cal.ns["booking1"]("on",{action:"linkFailed",callback:failed});
+  timer=setTimeout(failed,12000);
   new MutationObserver(render).observe(r, {
     attributes: true,
     attributeFilter: ["data-theme"],

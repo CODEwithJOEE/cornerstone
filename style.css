@@ -742,3 +742,10 @@ dialog,
     min-height: 760px !important;
   }
 }
+
+#booking[hidden] {
+  display: none !important;
+}
+.cal-fallback {
+  margin-top: 24px;
+}
