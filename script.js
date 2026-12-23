@@ -125,3 +125,13 @@ document.addEventListener("click",function(e){
   var b=d.getBoundingClientRect();
   if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)d.close();
 });
+
+// Theme switch semantics
+document.addEventListener("DOMContentLoaded",function(){
+  var s=document.getElementById("theme"),m=matchMedia("(prefers-color-scheme: dark)"),r=document.documentElement;
+  if(!s)return;
+  s.type="button";s.setAttribute("role","switch");s.setAttribute("aria-label","Dark mode");
+  function sync(){s.setAttribute("aria-checked",r.dataset.theme?r.dataset.theme==="dark":m.matches)}
+  sync();m.addEventListener("change",sync);
+  new MutationObserver(sync).observe(r,{attributes:true,attributeFilter:["data-theme"]});
+});
