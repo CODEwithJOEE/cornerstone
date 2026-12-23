@@ -40,30 +40,85 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 });
 
-// Embedded booking calendar (Contact page)
+// Embedded booking calendar (Contact page), using Cal.com's official embed
 document.addEventListener("DOMContentLoaded", function () {
   var c = document.querySelector(".pg-contact");
   if (!c || document.getElementById("booking")) return;
-  var f = document.createElement("iframe"),
+  var box = document.createElement("div"),
     r = document.documentElement;
-  function dark() {
-    return r.dataset.theme
-      ? r.dataset.theme === "dark"
-      : matchMedia("(prefers-color-scheme: dark)").matches;
+  box.id = "booking";
+  box.style.cssText = "width:100%;min-height:500px";
+  c.after(box);
+  (function (C, A, L) {
+    var p = function (a, ar) {
+        a.q.push(ar);
+      },
+      d = C.document;
+    C.Cal =
+      C.Cal ||
+      function () {
+        var cal = C.Cal,
+          ar = arguments;
+        if (!cal.loaded) {
+          cal.ns = {};
+          cal.q = cal.q || [];
+          d.head.appendChild(d.createElement("script")).src = A;
+          cal.loaded = true;
+        }
+        if (ar[0] === L) {
+          var api = function () {
+              p(api, arguments);
+            },
+            n = ar[1];
+          api.q = api.q || [];
+          if (typeof n === "string") {
+            cal.ns[n] = cal.ns[n] || api;
+            p(cal.ns[n], ar);
+            p(cal, ["initNamespace", n]);
+          } else p(cal, ar);
+          return;
+        }
+        p(cal, ar);
+      };
+  })(window, "https://app.cal.com/embed/embed.js", "init");
+  function theme() {
+    return (
+      r.dataset.theme ||
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
+    );
   }
-  function load() {
-    f.src =
-      "https://cal.com/cornerstone-webops/30min?embed=true&theme=" +
-      (dark() ? "dark" : "light");
+  var n = 0,
+    last;
+  function render() {
+    var t = theme();
+    if (t === last) return;
+    last = t;
+    var ns = "booking" + ++n,
+      el = document.createElement("div");
+    el.id = ns;
+    box.style.minHeight = box.offsetHeight + "px";
+    box.replaceChildren(el);
+    Cal("init", ns, { origin: "https://app.cal.com" });
+    Cal.ns[ns]("inline", {
+      elementOrSelector: el,
+      calLink: "cornerstone-webops/30min",
+      config: {
+        layout: "month_view",
+        useSlotsViewOnSmallScreen: "true",
+        theme: t,
+      },
+    });
+    Cal.ns[ns]("ui", {
+      theme: t,
+      layout: "month_view",
+      cssVarsPerTheme: {
+        light: { "cal-brand": "#1a2b3c" },
+        dark: { "cal-brand": "#4fbdba" },
+      },
+    });
   }
-  f.id = "booking";
-  f.title = "Book a 30 minute call";
-  f.loading = "lazy";
-  f.style.cssText =
-    "display:block;width:100%;height:720px;border:0;margin-top:32px";
-  load();
-  c.after(f);
-  new MutationObserver(load).observe(r, {
+  render();
+  new MutationObserver(render).observe(r, {
     attributes: true,
     attributeFilter: ["data-theme"],
   });

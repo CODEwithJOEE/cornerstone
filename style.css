@@ -562,3 +562,183 @@ button#theme::after {
 .pg-work .g a:hover::after {
   transform: translateX(5px);
 }
+
+/* Contact hero */
+.pg-contact {
+  max-width: none;
+  margin: 0;
+  padding: 12px 0 0;
+  border: 0;
+  border-radius: 0;
+  text-align: left;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  column-gap: 48px;
+  align-items: end;
+}
+.pg-contact h2 {
+  grid-column: 1;
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  line-height: 1.08;
+  max-width: 13ch;
+  margin: 0;
+}
+.pg-contact p {
+  margin: 0;
+}
+.pg-contact .lead {
+  grid-column: 1;
+  margin: 16px 0 0;
+  font-size: 1.15rem;
+}
+.pg-contact .lead + p {
+  grid-column: 2;
+  grid-row: 1/3;
+  border-left: 3px solid var(--ink);
+  padding-left: 18px;
+}
+.pg-contact .lead + p a {
+  display: block;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.pg-contact::after {
+  content: "30-minute call  \00B7  Google Meet  \00B7  No long-term contracts";
+  white-space: pre-wrap;
+  grid-column: 1/-1;
+  margin-top: 28px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  color: var(--soft);
+  font-size: 0.95rem;
+}
+#booking {
+  margin-top: 8px !important;
+}
+@media (max-width: 700px) {
+  .pg-contact {
+    grid-template-columns: 1fr;
+  }
+  .pg-contact .lead + p {
+    grid-column: 1;
+    grid-row: auto;
+    margin-top: 20px;
+  }
+}
+
+/* Palette: Stream navy, teal and gold */
+:root {
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --ink: #1a2b3c;
+  --soft: #45556c;
+  --line: #e2e8f0;
+  --on: #ffffff;
+  --accent: #1a2b3c;
+  --hover: #2c4560;
+  --link: #23716f;
+  --badge: #d4af37;
+  --teal: #4fbdba;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #1a2b3c;
+    --card: #243649;
+    --ink: #f8fafc;
+    --soft: #b6c2cf;
+    --line: #38506a;
+    --accent: #4fbdba;
+    --on: #1a2b3c;
+    --hover: #6fd0cd;
+    --link: #4fbdba;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #1a2b3c;
+  --card: #243649;
+  --ink: #f8fafc;
+  --soft: #b6c2cf;
+  --line: #38506a;
+  --accent: #4fbdba;
+  --on: #1a2b3c;
+  --hover: #6fd0cd;
+  --link: #4fbdba;
+}
+.btn,
+button {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on);
+}
+.btn:hover,
+button[type="submit"]:hover {
+  background: var(--hover);
+  border-color: var(--hover);
+}
+a.plain,
+.plain,
+#menu {
+  background: transparent;
+  border-color: var(--line);
+  color: var(--ink);
+}
+a.plain:hover,
+.plain:hover {
+  background: var(--card);
+  border-color: var(--teal);
+}
+main a:not(.btn) {
+  color: var(--link);
+}
+nav a[aria-current] {
+  color: var(--link);
+}
+.offer,
+dialog,
+.pg-services .g > div,
+.pg-pricing .g > div,
+.pg-work .g > div {
+  background: var(--card);
+}
+.pg-pricing .g > div:first-child {
+  border-color: var(--teal);
+}
+.pg-contact .lead + p {
+  border-left-color: var(--teal);
+}
+.ico {
+  stroke: var(--link);
+}
+.pg-pricing .g > div:nth-child(-n + 2) p b {
+  display: inline-block;
+  background: var(--badge);
+  color: #1a2b3c;
+  padding: 2px 10px;
+  border-radius: 6px;
+}
+.offer {
+  border-top: 4px solid var(--badge);
+}
+
+/* Force the Cal.com calendar to full size */
+#booking,
+#booking > div,
+#booking cal-inline {
+  display: block;
+  width: 100% !important;
+  max-width: none !important;
+}
+#booking iframe {
+  display: block;
+  width: 100% !important;
+  max-width: none !important;
+  min-height: 680px !important;
+  border: 0;
+}
+@media (max-width: 700px) {
+  #booking iframe {
+    min-height: 760px !important;
+  }
+}
